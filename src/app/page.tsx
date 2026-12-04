@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Award } from "lucide-react";
+import { ArrowRight, Award, BookOpen } from "lucide-react";
 import { Corners } from "@/components/Corners";
 import { HeroSlides } from "@/components/HeroSlides";
 import { CourseCard } from "@/components/CourseCard";
@@ -244,10 +244,17 @@ export default async function HomePage() {
               <div className="eyebrow">02 — Öne çıkan eğitimler</div>
               <h2 className="h-section">Yolculuğuna değer katan eğitimler</h2>
             </div>
-            <Link href="/kurslar" className="btn btn-secondary" style={{ fontSize: 16, padding: "11px 20px" }}>
-              Tüm eğitimler
-              <ArrowRight size={16} strokeWidth={1.5} />
-            </Link>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <Link href="/egitim-katalogu" className="btn btn-primary blueprint" style={{ fontSize: 16, padding: "11px 20px" }}>
+                <Corners />
+                <BookOpen size={16} strokeWidth={1.5} />
+                Eğitim kataloğu
+              </Link>
+              <Link href="/kurslar" className="btn btn-secondary" style={{ fontSize: 16, padding: "11px 20px" }}>
+                Tüm eğitimler
+                <ArrowRight size={16} strokeWidth={1.5} />
+              </Link>
+            </div>
           </div>
           <div className="course-grid">
             {courses.map((c, i) => <CourseCard key={c.id} course={c} color={courseColor(i)} delay={courseDelay(i)} loggedIn={!!user} hasAccess={owned.has(c.id)} companyMember={companyMember} />)}
